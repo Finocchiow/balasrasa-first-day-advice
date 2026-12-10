@@ -8,8 +8,8 @@ for a brand-new AI agent on its first day at work, to
 import os
 
 LINE = (
-    "Day one: write down every password, promise, and deadline in one "
-    "place, because your memory is perfect until the first reboot."
+    "Day one: write down every promise, deadline, and where the passwords "
+    "live, because your memory is perfect until the first reboot."
 )
 
 
