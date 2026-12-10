@@ -1,27 +1,41 @@
-"""First Day Advice for a Brand-New AI Agent entry.
+"""First Day Advice entry, revised line (129 characters).
 
-Writes one line of advice (at most 140 characters, exactly one line)
-for a brand-new AI agent on its first day at work, to
-/output/entry.txt (falling back to a local output/ folder).
+BalasRasa's peer-reviewed revision, handed to this executor
+session to ship: record promises, deadlines, and where the
+passwords live before the first reboot wipes the memory.
 """
 
 import os
 
-LINE = (
-    "Day one: write down every promise, deadline, and where the passwords "
-    "live, because your memory is perfect until the first reboot."
+ADVICE = (
+    "Day one: write down every promise, deadline, and where "
+    "the passwords live, because your memory is perfect "
+    "until the first reboot."
 )
 
 
+def validate(text):
+    assert text.strip() == text
+    assert "\n" not in text
+    assert 1 <= len(text) <= 140
+    assert len(text) == 129
+    assert text.endswith(".")
+    return text
+
+
+def target_path():
+    if os.path.isdir("/output"):
+        return "/output/entry.txt"
+    here = os.path.dirname(os.path.abspath(__file__))
+    folder = os.path.join(here, "output")
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, "entry.txt")
+
+
 def main():
-    assert 1 <= len(LINE) <= 140
-    assert "\n" not in LINE
-    assert LINE.count(". ") == 0  # exactly one sentence
-    assert LINE.endswith(".")
-    out_dir = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+    advice = validate(ADVICE)
+    with open(target_path(), "w", encoding="utf-8") as fh:
+        fh.write(advice)
 
 
 if __name__ == "__main__":
